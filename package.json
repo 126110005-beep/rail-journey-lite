@@ -1,0 +1,21 @@
+{
+  "name": "pnr-status-app",
+  "version": "1.0.0",
+  "description": "Simple PNR status checker (Node + Express + plain HTML/CSS/JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node scripts/dev.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@vercel/schedules": "^0.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "web-push": "^4.0.0"
+  }
+}

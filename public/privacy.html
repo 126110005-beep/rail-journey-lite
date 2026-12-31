@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#091426" />
+  <meta name="description" content="Privacy information for Rail Journey." />
+  <title>Privacy Policy · Rail Journey</title>
+  <link rel="canonical" href="https://rail-journey-lite.vercel.app/privacy.html" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="app-icon-192.png" />
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/fraunces-latin-v40.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="icons.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="ui-polish.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <script src="i18n.js" defer></script>
+  <link rel="stylesheet" href="privacy.css" />
+  <script src="analytics.js" defer></script>
+</head>
+<body class="policy-page">
+  <main class="policy-wrap" id="main">
+    <nav class="topnav policy-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Rail Journey home">
+        <img src="app-icon.svg" alt="" width="38" height="38" />
+        <span class="brand-text"><strong>Rail Journey</strong><small>PNR &amp; track train</small></span>
+      </a>
+      <a class="policy-back" href="index.html" data-icon="arrowLeft">Back to PNR status</a>
+    </nav>
+
+    <article class="policy" lang="en">
+      <p class="policy-kicker">Rail Journey</p>
+      <h1>Privacy <span>Policy</span></h1>
+      <p class="policy-meta">Last updated: December 29, 2026</p>
+      <p>This policy describes information handled by the Rail Journey website and app. It is not an official Indian Railways or IRCTC privacy notice.</p>
+
+      <h2>Kept only in your browser</h2>
+      <p>These stay on your device until you remove them or clear this site's browser data. They are not uploaded, except for what "PNR alerts" below describes if you turn those on.</p>
+      <ul>
+        <li><strong>Saved PNRs:</strong> the PNRs you check, their results and status history, which PNRs have alerts on.</li>
+        <li><strong>Trains:</strong> your favourite trains and recent train searches.</li>
+        <li><strong>Location:</strong> only if you tap "Guide me with GPS" and allow it. Your position is used on your device to show where to walk on the platform. It is not saved and not sent to us or anyone else, and it stops when you tap Stop or leave the page. The platform map is sent to your device from this site.</li>
+        <li><strong>Settings:</strong> your theme, language and auto-refresh choices.</li>
+        <li><strong>Shared content:</strong> a message, screenshot, PDF or chat export you share to the installed app is read on your device to find a PNR, then deleted from temporary browser storage. Only the PNR is sent for lookup.</li>
+        <li><strong>Pictures that cannot be read on your device:</strong> if no PNR can be read from a shared picture or scanned PDF page, a copy of that picture, with any names and numbers on it, is sent through this site to <a href="https://ocr.space/privacypolicy" rel="noopener">OCR.space</a> (Germany) to be read, or to <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/computer-vision/ocr-data-privacy-security" rel="noopener">Microsoft Azure</a> (processed in India) when OCR.space is busy or a second reading is needed. This site does not keep the picture. It keeps the text read from it for 2 days, so the same picture shared again need not be sent again. That text is encrypted with a key made from the picture itself, so only someone who has the same picture can open it. Microsoft states that it deletes pictures and their text within 24 hours and does not use them for anything else. OCR.space states that it reads them on its own servers and deletes them right after processing. Numbers read from a picture are looked up like any PNR, to check that the booking is for the train on your document.</li>
+      </ul>
+      <p>If you export saved PNRs, or share or download a status image, that file leaves the app and is yours to protect.</p>
+
+      <h2>Sent to our server</h2>
+      <ul>
+        <li><strong>PNR enquiries:</strong> the PNR is sent to this app's server and on to the NTES railway enquiry service. Results are cached with a 10-minute expiry. Expired records can remain in the database until the next clean-up.</li>
+        <li><strong>PNR alerts:</strong> only if you tap "Turn on alerts". For each upcoming PNR you check on that phone, this server keeps the PNR, its last status, your language and the notification address your browser gives the phone. All but the language are encrypted, and no names or mobile numbers are kept. The server checks the PNR with NTES about every 15 minutes and sends any change through your browser's notification service (for example Google or Apple), which cannot read the message. Each PNR is deleted automatically within a few hours of the end of its journey, or up to four days after the date of travel where the arrival time is not known. It is deleted at once if you remove the PNR from this app or turn alerts off.</li>
+        <li><strong>Track train:</strong> the train number or name you search, and the date if you pick one, are sent the same way. Results may be cached.</li>
+        <li><strong>Arrival links:</strong> a link made with "Share arrival" contains the train, its date, the station and, if you tick it, your coach. It does not contain the PNR or any name. Opening it asks this server only for the train and date; the station and coach stay in the browser. Anyone with the link can see them.</li>
+        <li><strong>PNR links:</strong> a link made with "Copy PNR link" contains the PNR, so anyone with the link can open that status.</li>
+        <li><strong>Technical information:</strong> hosting, database and railway-service providers may process connection details such as your IP address to run and protect their services. Your IP address is also counted briefly in memory to limit excessive requests.</li>
+      </ul>
+
+      <h2>Service providers</h2>
+      <p>The app uses Vercel for hosting, Turso for the shared cache and NTES for railway data. Each works under its own terms and privacy practices.</p>
+      <p>Visits are counted with Vercel Web Analytics, which sets no cookies. It records the page opened, the site you came from, and your country, browser and device type. PNRs, train searches and link details are removed from the address before it is sent.</p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>Remove saved PNRs, favourites and signatures inside the app.</li>
+        <li>Clear this site's browser data to remove everything the app keeps on your device.</li>
+      </ul>
+
+      <h2>Children and security</h2>
+      <p>This app is a railway enquiry utility and is not designed specifically for children. Do not enter another person's information unless you have authority to do so. No transmission or storage method is completely secure, so use the app only over its official HTTPS website and keep exported files private.</p>
+
+      <h2>Changes and contact</h2>
+      <p>This policy may be updated when the app or its providers change. The date above shows the latest version.</p>
+      <p>Questions: <a href="https://github.com/126110005-beep/pnr12345/issues" rel="noopener">open an issue on the project's GitHub page</a>. Issues are public, so do not include a PNR, phone number or other personal details.</p>
+    </article>
+    <article class="policy" lang="hi">
+      <p class="policy-kicker">Rail Journey</p>
+      <h1>गोपनीयता <span>नीति</span></h1>
+      <p class="policy-meta">अंतिम अपडेट: 29 दिसंबर 2026</p>
+      <p>यह नीति बताती है कि Rail Journey वेबसाइट और ऐप कौन सी जानकारी संभालते हैं। यह भारतीय रेल या IRCTC की आधिकारिक गोपनीयता सूचना नहीं है। अनुवाद में अंतर होने पर अंग्रेज़ी संस्करण मान्य होगा।</p>
+
+      <h2>केवल आपके ब्राउज़र में रहने वाली जानकारी</h2>
+      <p>यह जानकारी आपके डिवाइस पर तब तक रहती है जब तक आप इसे हटा न दें या इस साइट का ब्राउज़र डेटा साफ़ न करें। इसे अपलोड नहीं किया जाता, सिवाय उसके जो नीचे ‘PNR सूचनाएँ’ में बताया गया है, यदि आप उन्हें चालू करें।</p>
+      <ul>
+        <li><strong>सहेजे गए PNR:</strong> आपके जाँचे गए PNR, उनके नतीजे और स्थिति का इतिहास, किन PNR की सूचना चालू है।</li>
+        <li><strong>ट्रेनें:</strong> आपकी पसंदीदा ट्रेनें और हाल की ट्रेन खोजें।</li>
+        <li><strong>लोकेशन:</strong> केवल तब, जब आप ‘GPS से रास्ता दिखाएँ’ दबाकर अनुमति दें। आपकी जगह आपके डिवाइस पर ही इस्तेमाल होती है, ताकि दिखाया जा सके कि प्लेटफ़ॉर्म पर कहाँ जाना है। इसे न सहेजा जाता है, न हमें या किसी और को भेजा जाता है, और ‘रोकें’ दबाने या पेज छोड़ने पर यह बंद हो जाता है। प्लेटफ़ॉर्म का नक्शा इसी साइट से आपके डिवाइस पर आता है।</li>
+        <li><strong>सेटिंग:</strong> थीम, भाषा और अपने-आप ताज़ा करने की पसंद।</li>
+        <li><strong>शेयर की गई सामग्री:</strong> इंस्टॉल किए गए ऐप में शेयर किया गया संदेश, स्क्रीनशॉट, PDF या चैट फ़ाइल PNR खोजने के लिए आपके डिवाइस पर ही पढ़ी जाती है, फिर अस्थायी स्टोरेज से हटा दी जाती है। केवल PNR भेजा जाता है।</li>
+        <li><strong>जो तस्वीरें आपके डिवाइस पर पढ़ी न जा सकें:</strong> यदि शेयर की गई तस्वीर या स्कैन किए PDF पन्ने से PNR न पढ़ा जा सके, तो उस तस्वीर की प्रति (उस पर लिखे नाम और नंबर सहित) इस साइट के ज़रिए पढ़ने के लिए <a href="https://ocr.space/privacypolicy" rel="noopener">OCR.space</a> (जर्मनी) को भेजी जाती है, या OCR.space व्यस्त होने पर या दोबारा पढ़ने के लिए <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/computer-vision/ocr-data-privacy-security" rel="noopener">Microsoft Azure</a> (भारत में प्रोसेस) को। यह साइट तस्वीर नहीं रखती। उससे पढ़ा गया टेक्स्ट 2 दिन रखा जाता है, ताकि वही तस्वीर दोबारा शेयर होने पर फिर न भेजनी पड़े। यह टेक्स्ट तस्वीर से ही बनी कुंजी से एन्क्रिप्ट होता है, इसलिए उसे वही खोल सकता है जिसके पास वही तस्वीर हो। Microsoft के अनुसार वह तस्वीर और उसका टेक्स्ट 24 घंटे में हटा देता है और किसी और काम में नहीं लेता। OCR.space के अनुसार वह उसे अपने ही सर्वर पर पढ़ता है और प्रोसेस करने के तुरंत बाद हटा देता है। तस्वीर से पढ़े गए नंबर किसी भी PNR की तरह खोजे जाते हैं, ताकि जाँचा जा सके कि बुकिंग आपके दस्तावेज़ वाली ट्रेन की ही है।</li>
+      </ul>
+      <p>यदि आप सहेजे गए PNR निर्यात करते हैं, या स्थिति की इमेज शेयर या डाउनलोड करते हैं, तो वह फ़ाइल ऐप से बाहर चली जाती है और उसे सुरक्षित रखना आपकी ज़िम्मेदारी है।</p>
+
+      <h2>हमारे सर्वर को भेजी जाने वाली जानकारी</h2>
+      <ul>
+        <li><strong>PNR पूछताछ:</strong> PNR इस ऐप के सर्वर को और वहाँ से NTES रेल पूछताछ सेवा को भेजा जाता है। नतीजे 10 मिनट की अवधि के लिए कैश होते हैं। अवधि बीतने के बाद भी रिकॉर्ड अगली सफ़ाई तक डेटाबेस में रह सकते हैं।</li>
+        <li><strong>PNR सूचनाएँ:</strong> केवल तब, जब आप ‘सूचना चालू करें’ दबाएँ। उस फ़ोन पर जाँचे गए हर आने वाले PNR के लिए यह सर्वर PNR, उसकी पिछली स्थिति, आपकी भाषा और आपके ब्राउज़र से मिला फ़ोन का सूचना पता रखता है। भाषा को छोड़कर सब कुछ एन्क्रिप्ट होता है, और कोई नाम या मोबाइल नंबर नहीं रखा जाता। सर्वर लगभग हर 15 मिनट में NTES से PNR की स्थिति जाँचता है और बदलाव होने पर आपके ब्राउज़र की सूचना सेवा (जैसे Google या Apple) से सूचना भेजता है, जो संदेश पढ़ नहीं सकती। हर PNR यात्रा पूरी होने के कुछ घंटों के अंदर अपने-आप हटा दिया जाता है, या पहुँचने का समय पता न होने पर यात्रा की तारीख के अधिकतम चार दिन बाद। ऐप से PNR हटाने या सूचना बंद करने पर वह तुरंत हटा दिया जाता है।</li>
+        <li><strong>ट्रेन ट्रैक:</strong> खोजा गया ट्रेन नंबर या नाम, और चुनी गई तारीख, इसी तरह भेजे जाते हैं। नतीजे कैश हो सकते हैं।</li>
+        <li><strong>पहुँचने के लिंक:</strong> ‘पहुँचने का समय शेयर करें’ से बने लिंक में ट्रेन, उसकी तारीख, स्टेशन और, आपके चुनने पर, आपका कोच होता है। इसमें PNR या कोई नाम नहीं होता। इसे खोलने पर इस सर्वर से केवल ट्रेन और तारीख की जानकारी माँगी जाती है; स्टेशन और कोच ब्राउज़र में ही रहते हैं। जिसके पास लिंक हो, वह इन्हें देख सकता है।</li>
+        <li><strong>PNR लिंक:</strong> ‘PNR लिंक कॉपी करें’ से बने लिंक में PNR होता है, इसलिए जिसके पास लिंक है वह स्थिति देख सकता है।</li>
+        <li><strong>तकनीकी जानकारी:</strong> होस्टिंग, डेटाबेस और रेल सेवा प्रदाता अपनी सेवाएँ चलाने और सुरक्षित रखने के लिए IP पता जैसी जानकारी संसाधित कर सकते हैं। बहुत अधिक अनुरोध रोकने के लिए आपका IP पता थोड़ी देर मेमोरी में भी गिना जाता है।</li>
+      </ul>
+
+      <h2>सेवा प्रदाता</h2>
+      <p>ऐप होस्टिंग के लिए Vercel, साझा कैश के लिए Turso और रेल डेटा के लिए NTES का उपयोग करता है। हर सेवा की अपनी शर्तें और गोपनीयता नीति है।</p>
+      <p>विज़िट की गिनती Vercel Web Analytics से होती है, जो कोई कुकी नहीं रखता। यह खोला गया पेज, आप किस साइट से आए, और आपका देश, ब्राउज़र और डिवाइस का प्रकार दर्ज करता है। पता भेजने से पहले उसमें से PNR, ट्रेन खोज और लिंक की जानकारी हटा दी जाती है।</p>
+
+      <h2>आपके विकल्प</h2>
+      <ul>
+        <li>ऐप के अंदर सहेजे गए PNR, पसंदीदा ट्रेनें और हस्ताक्षर हटाएँ।</li>
+        <li>डिवाइस पर रखी सारी जानकारी हटाने के लिए इस साइट का ब्राउज़र डेटा साफ़ करें।</li>
+      </ul>
+
+      <h2>बच्चे और सुरक्षा</h2>
+      <p>यह रेल पूछताछ का ऐप है और विशेष रूप से बच्चों के लिए नहीं बनाया गया है। अनुमति के बिना किसी और की जानकारी न डालें। कोई भी तरीका पूरी तरह सुरक्षित नहीं होता, इसलिए ऐप को केवल इसकी आधिकारिक HTTPS वेबसाइट पर उपयोग करें और निर्यात की गई फ़ाइलें निजी रखें।</p>
+
+      <h2>बदलाव और संपर्क</h2>
+      <p>ऐप या इसके सेवा प्रदाता बदलने पर यह नीति अपडेट हो सकती है। ऊपर दी गई तारीख नवीनतम संस्करण बताती है।</p>
+      <p>प्रश्न: <a href="https://github.com/126110005-beep/pnr12345/issues" rel="noopener">प्रोजेक्ट के GitHub पेज पर इश्यू खोलें</a>। इश्यू सार्वजनिक होते हैं, इसलिए उनमें PNR, फ़ोन नंबर या अन्य निजी जानकारी न लिखें।</p>
+    </article>
+  </main>
+  <script src="icons.js"></script>
+  <script src="tabbar.js"></script>
+</body>
+</html>

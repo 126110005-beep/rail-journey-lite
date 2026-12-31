@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#091426" />
+  <title>PNR Status Check for Indian Railways | Rail Journey</title>
+  <meta name="description" content="Check Indian Railways PNR status free: confirmed, RAC or waiting list, chart status and journey details. No sign-up. Paste a PNR or a WhatsApp message." />
+  <link rel="canonical" href="https://rail-journey-lite.vercel.app/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rail Journey" />
+  <meta property="og:title" content="PNR Status Check for Indian Railways | Rail Journey" />
+  <meta property="og:description" content="Check Indian Railways PNR status free: confirmed, RAC or waiting list, chart status and journey details. No sign-up. Paste a PNR or a WhatsApp message." />
+  <meta property="og:url" content="https://rail-journey-lite.vercel.app/index.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rail Journey PNR Status", "url": "https://rail-journey-lite.vercel.app/index.html", "description": "Check Indian Railways PNR status free: confirmed, RAC or waiting list, chart status and journey details. No sign-up. Paste a PNR or a WhatsApp message.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": ["en", "hi"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="app-icon-192.png" />
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/fraunces-latin-v40.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="icons.css" />
+  <link rel="stylesheet" href="status.css" />
+  <link rel="stylesheet" href="history.css" />
+  <link rel="stylesheet" href="pickup.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="ui-polish.css" />
+  <link rel="stylesheet" href="share.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="analytics.js" defer></script>
+</head>
+<body class="status-page">
+  <a class="skip-link" href="#main">Skip to PNR lookup</a>
+  <main class="wrap" id="main" tabindex="-1">
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Rail Journey home">
+        <img src="app-icon.svg" alt="" width="38" height="38" />
+        <span class="brand-text"><strong>Rail Journey</strong><small>PNR &amp; track train</small></span>
+      </a>
+      <details class="site-menu dropdown-menu">
+        <summary data-icon="map">Pages</summary>
+        <div class="dropdown-menu-panel">
+          <a href="track-train.html" data-icon="train">Track train</a>
+          <a href="privacy.html">Privacy policy</a>
+        </div>
+      </details>
+      <button id="installApp" class="install-btn" type="button" data-icon="download" hidden>Install app</button>
+      <span class="install-hint">Install from your browser menu or choose Add to Home Screen.</span>
+    </nav>
+    <p id="connectionStatus" class="connection-status" role="status" aria-live="polite"></p>
+
+    <header class="hero">
+      <p class="eyebrow">Railway enquiry made simple</p>
+      <h1>PNR <span>Status</span></h1>
+      <p>Enter a 10-digit PNR for booking status, or a train number to see where it is running now.</p>
+    </header>
+
+    <section id="shareImport" class="share-import" role="status" aria-live="polite" hidden></section>
+    <datalist id="pnrList"></datalist>
+    <div id="homeFavs" class="fav-trains" hidden aria-label="Favourite trains"></div>
+    <section id="history" class="history" hidden></section>
+    <p class="privacy-hint">Saved PNRs and status history stay in this browser.</p>
+
+    <form id="pnrForm" class="search" novalidate>
+      <div class="search-field">
+        <input id="pnr" type="text" enterkeyhint="search" inputmode="numeric" maxlength="10" placeholder="PNR or train number" autocomplete="off" list="pnrList" aria-label="PNR number or train number" />
+        <button id="pasteBtn" class="paste-btn" type="button" data-icon="clipboard" data-icon-only aria-label="Paste PNR or WhatsApp message" title="Paste PNR or WhatsApp message"></button>
+      </div>
+      <button id="go" class="go" type="submit" data-icon="search">Check status</button>
+    </form>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <section id="skeleton" class="skeleton-card" aria-hidden="true" hidden>
+      <span class="sk sk-title"></span><span class="sk sk-line"></span>
+      <span class="sk sk-route"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span>
+    </section>
+    <section id="emptyState" class="empty-state">
+      <section class="how-demo" aria-label="How checking a shared ticket works">
+        <div class="how-step s1"><span class="how-badge">1</span>
+          <div class="how-chat"><b>Ravi</b><span>Ticket booked ✅<br>PNR 2101234567 · 12046</span></div>
+          <small>Copy or share the message</small></div>
+        <div class="how-arrow" aria-hidden="true">→</div>
+        <div class="how-step s2"><span class="how-badge">2</span>
+          <div class="how-fetch"><i></i><i></i><i></i></div>
+          <small>PNR is found and fetched</small></div>
+        <div class="how-arrow" aria-hidden="true">→</div>
+        <div class="how-step s3"><span class="how-badge">3</span>
+          <div class="how-form"><i></i><i></i><i></i><i></i></div>
+          <small>Status is shown</small></div>
+      </section>
+      <svg viewBox="0 0 120 80" width="120" height="80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 20h92a6 6 0 0 1 6 6v6a8 8 0 0 0 0 16v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6v-6a8 8 0 0 0 0-16v-6a6 6 0 0 1 6-6z"/>
+        <path d="M78 20v8M78 36v8M78 52v8" stroke-dasharray="1 6"/>
+        <path d="M24 34h40M24 44h26" opacity=".6"/>
+      </svg>
+      <p><strong>Check any PNR in seconds</strong></p>
+      <p>Type your 10-digit PNR, or tap the paste icon to pick it out of a copied WhatsApp message.</p>
+    </section>
+    <section id="result" class="card" aria-label="PNR journey details" hidden>
+      <div class="card-head">
+        <div>
+          <div class="train" id="rTrain"></div>
+          <div class="sub" id="rPnr"></div>
+          <span class="data-badge" id="dataBadge">NTES data · may be delayed</span>
+        </div>
+        <span class="chip" id="rChart"></span>
+      </div>
+      <div class="route">
+        <div><b id="rFrom"></b><small id="rFromName">From</small></div>
+        <div class="route-track" aria-hidden="true"><span class="route-train" data-icon="train" data-icon-only></span></div>
+        <div><b id="rTo"></b><small id="rToName">To</small></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Date of journey</dt><dd id="rDate"></dd></div>
+        <div><dt>Class</dt><dd id="rClass"></dd></div>
+        <div><dt>Boarding</dt><dd id="rBoard"></dd></div>
+      </dl>
+      <p class="journey-countdown" id="journeyCountdown" hidden></p>
+      <section id="movedCard" class="journey-card moved-card" aria-live="polite" hidden></section>
+      <section id="alertCard" class="journey-card alert-card" hidden></section>
+      <section id="coachCard" class="journey-card" hidden></section>
+      <section id="deadlines" class="journey-card" hidden></section>
+      <section class="journey-panel" aria-labelledby="journeyTimelineTitle">
+        <h2 id="journeyTimelineTitle">Journey and ticket timeline</h2>
+        <ol class="journey-timeline">
+          <li><span>Journey date</span><strong id="timelineJourney"></strong></li>
+          <li><span>Booking status</span><strong id="timelineBooking"></strong></li>
+          <li><span>Current status</span><strong id="timelineCurrent"></strong></li>
+          <li><span>Chart status</span><strong id="timelineChart"></strong></li>
+        </ol>
+      </section>
+      <section class="quota-status" aria-labelledby="quotaStatusTitle">
+        <h2 id="quotaStatusTitle">HO quota confirmation</h2>
+        <ul id="quotaStatus"></ul>
+      </section>
+      <div id="statusSummary" class="status-summary" role="group" aria-label="Passenger status summary"></div>
+      <table>
+        <caption class="sr-only">Booking, quota, and current status for each passenger</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Booking status</th><th scope="col">Quota</th><th scope="col">Current status</th></tr></thead>
+        <tbody id="rRows"></tbody>
+      </table>
+      <p class="note" id="compartmentNote" hidden>Cabin or coupe is worked out from published First AC layouts. Check the letter on the compartment door.</p>
+      <details class="status-guide">
+        <summary>Understand ticket status codes</summary>
+        <dl>
+          <div><dt>CNF</dt><dd>Confirmed. Coach and berth details may appear after chart preparation.</dd></div>
+          <div><dt>RAC</dt><dd>Reservation Against Cancellation. Travel is permitted; berth allocation may change.</dd></div>
+          <div><dt>WL</dt><dd>Waitlisted. The ticket is not yet confirmed; check the current status before travel.</dd></div>
+          <div><dt>GNWL</dt><dd>General Wait List.</dd></div>
+          <div><dt>RLWL</dt><dd>Remote Location Wait List.</dd></div>
+          <div><dt>PQWL</dt><dd>Pooled Quota Wait List.</dd></div>
+          <div><dt>TQWL</dt><dd>Tatkal Quota Wait List.</dd></div>
+          <div><dt>RELD</dt><dd>Released from this PNR, usually because the passenger was moved to a new one.</dd></div>
+          <div><dt>CAN / MOD</dt><dd>Cancelled or modified passenger entry.</dd></div>
+        </dl>
+        <p>Meanings are general; use the live railway enquiry for the authoritative status.</p>
+      </details>
+      <p class="note" id="rNote"></p>
+      <details id="statusHistoryPanel" class="status-history" hidden>
+        <summary>Saved status history</summary>
+        <ol id="statusTimeline"></ol>
+      </details>
+    </section>
+
+    <div id="resultActions" class="result-actions" hidden>
+      <div class="share-details" role="group" aria-label="Optional details to include in the share summary">
+        <label for="sharePassengerName">Passenger name
+          <input id="sharePassengerName" type="text" autocomplete="off" />
+        </label>
+        <label for="shareMobileNumber">Mobile number
+          <input id="shareMobileNumber" type="tel" inputmode="tel" autocomplete="off" />
+        </label>
+      </div>
+      <button id="refresh" class="mini-btn" type="button" data-icon="refresh">Refresh status</button>
+      <button id="notify" class="mini-btn" type="button" data-icon="bell">Alert me while this page is open</button>
+      <button id="copySummary" class="mini-btn" type="button" data-icon="copy">Copy journey summary</button>
+      <button id="shareSummary" class="mini-btn" type="button" data-icon="share">Share</button>
+      <button id="shareCard" class="mini-btn" type="button" data-icon="share">Share as image</button>
+      <label class="auto-refresh"><input id="autoRefresh" type="checkbox" /> Auto-refresh every 5 min</label>
+      <button id="shareArrival" class="mini-btn" type="button" data-icon="train">Share arrival</button>
+      <button id="copyPnrLink" class="mini-btn" type="button" data-icon="copy">Copy PNR link</button>
+      <button id="printStatus" class="mini-btn" type="button" data-icon="download">Download status image</button>
+      <span id="lastChecked" class="last-checked"></span>
+      <p id="actionMsg" class="action-msg" aria-hidden="true"></p>
+      <div id="arrivalShare" hidden></div>
+    </div>
+
+    <section class="home-links" aria-labelledby="exploreTitle">
+      <div class="home-links-head">
+        <p class="eyebrow">More from Rail Journey</p>
+        <h2 id="exploreTitle">Plan the rest of your journey</h2>
+      </div>
+      <div class="home-links-grid">
+        <a class="home-link-card" href="track-train.html">
+          <span class="home-link-icon" data-icon="train" aria-hidden="true"></span>
+          <strong>Track train</strong>
+          <p>Search a train by number or name and see where it is right now.</p>
+          <span class="home-link-cta">Open track train &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">PNR status help</h2>
+      <h3>How do I check my PNR status?</h3>
+      <p>Type the 10-digit PNR number printed on your ticket or booking SMS and press Check status. It is free and needs no sign-up.</p>
+      <h3>What do CNF, RAC and WL mean?</h3>
+      <p>CNF means your seat or berth is confirmed. RAC means you can travel but may share a berth. WL means you are still on the waiting list.</p>
+      <h3>When should I check again?</h3>
+      <p>Status can change until the chart is prepared before departure. Check once more before you leave for the station.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>Rail Journey is an independent railway enquiry utility. It is not an official Indian Railways or IRCTC app.</p>
+      <p><a href="privacy.html">Privacy policy</a></p>
+    </footer>
+  </main>
+
+  <p id="resultAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <script src="icons.js"></script>
+  <script src="navigation.js"></script>
+  <script src="tabbar.js"></script>
+  <script src="pwa.js"></script>
+  <script src="saved-rules.js"></script>
+  <script src="history.js"></script>
+  <script src="push-alerts.js"></script>
+  <script src="pnr-extract.js"></script>
+  <script src="share-import.js"></script>
+  <script src="station-match.js"></script>
+  <script src="journey-rules.js"></script>
+  <script src="platform-map.js"></script>
+  <script src="platform-guide.js"></script>
+  <script src="journey-cards.js"></script>
+  <script src="pickup-rules.js"></script>
+  <script src="share-arrival.js"></script>
+  <script src="status.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#091426" />
+  <title>Track Train Running Status Live | Rail Journey</title>
+  <meta name="description" content="Track an Indian Railways train by number or name: live running status, delay, distance covered, platform and upcoming stations. Free, no sign-up." />
+  <link rel="canonical" href="https://rail-journey-lite.vercel.app/track-train.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rail Journey" />
+  <meta property="og:title" content="Track Train Running Status Live | Rail Journey" />
+  <meta property="og:description" content="Track an Indian Railways train by number or name: live running status, delay, distance covered, platform and upcoming stations. Free, no sign-up." />
+  <meta property="og:url" content="https://rail-journey-lite.vercel.app/track-train.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rail Journey Track Train", "url": "https://rail-journey-lite.vercel.app/track-train.html", "description": "Track an Indian Railways train by number or name: live running status, delay, distance covered, platform and upcoming stations. Free, no sign-up.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": ["en", "hi"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="app-icon-192.png" />
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/fraunces-latin-v40.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="icons.css" />
+  <link rel="stylesheet" href="status.css" />
+  <link rel="stylesheet" href="history.css" />
+  <link rel="stylesheet" href="pickup.css" />
+  <link rel="stylesheet" href="track-train.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="ui-polish.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="analytics.js" defer></script>
+</head>
+<body class="status-page train-live track-page">
+  <a class="skip-link" href="#main">Skip to train tracking</a>
+  <main class="wrap" id="main" tabindex="-1">
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Rail Journey home">
+        <img src="app-icon.svg" alt="" width="38" height="38" />
+        <span class="brand-text"><strong>Rail Journey</strong><small>PNR &amp; track train</small></span>
+      </a>
+      <details class="site-menu dropdown-menu">
+        <summary data-icon="map">Pages</summary>
+        <div class="dropdown-menu-panel">
+          <a href="index.html" data-icon="ticket">PNR status</a>
+          <a href="privacy.html">Privacy policy</a>
+        </div>
+      </details>
+      <button id="installApp" class="install-btn" type="button" data-icon="download" hidden>Install app</button>
+      <span class="install-hint">Install from your browser menu or choose Add to Home Screen.</span>
+    </nav>
+    <p id="connectionStatus" class="connection-status" role="status" aria-live="polite"></p>
+
+    <header class="hero">
+      <p class="eyebrow">Where is my train right now</p>
+      <h1>Track <span>Train</span></h1>
+      <p>Search any train by number or name to see where it is, how far it has come and which stations are next.</p>
+    </header>
+
+    <section id="savedTrains" class="history" hidden aria-label="Saved trains"></section>
+
+    <form id="runningForm" class="search" novalidate>
+      <div class="search-field track-field">
+        <input id="runningTrain" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="trainSuggestions" aria-autocomplete="list" inputmode="search" placeholder="Search train no. or name..." autocomplete="off" aria-label="Train number or name" required />
+        <ul id="trainSuggestions" class="suggestions" role="listbox" aria-label="Train suggestions" hidden></ul>
+      </div>
+      <button id="go" class="go" type="submit" data-icon="route">Track train</button>
+    </form>
+    <details class="more-day">
+      <summary>Check another day</summary>
+      <div class="train-options">
+        <label id="runningDateField">Journey date <input id="runningDate" type="date" required /></label>
+      </div>
+    </details>
+    <p id="pageMessage" class="msg" role="status" aria-live="polite"></p>
+    <p id="trainMockNote" class="msg" hidden>Sample train data for local testing. This is not a live railway position.</p>
+
+    <section id="trainResults" class="card train-results" aria-label="Train running status" hidden>
+      <div id="runningResults" class="result-area"></div>
+    </section>
+    <div id="resultTools" class="train-result-tools" hidden>
+      <button id="shareArrival" class="mini-btn" type="button" data-icon="share" hidden>Share arrival</button>
+      <button id="copyTrainResults" class="mini-btn" type="button" data-icon="copy">Copy visible results</button>
+      <div id="arrivalShare" hidden></div>
+    </div>
+
+    <p class="api-note">Train positions come from NTES and may be delayed by a few minutes. Confirm time-sensitive information with official railway channels.</p>
+
+    <section class="guide" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">Train running status help</h2>
+      <h3>How do I track a train?</h3>
+      <p>Type the train number or name and pick the train from the list. The current position appears without entering a date.</p>
+      <h3>What does the running status show?</h3>
+      <p>It shows the last station passed, any delay, the distance covered, and upcoming stations with expected times and platform numbers when available.</p>
+      <h3>Can I check an earlier or later day?</h3>
+      <p>Yes. Open Check another day and choose the date the train started its journey.</p>
+    </section>
+      </main>
+  <p id="resultAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <script src="icons.js"></script>
+  <script src="navigation.js"></script>
+  <script src="tabbar.js"></script>
+  <script src="pwa.js"></script>
+  <script src="station-match.js"></script>
+  <script src="journey-rules.js"></script>
+  <script src="pickup-rules.js"></script>
+  <script src="share-arrival.js"></script>
+  <script src="track-extras.js"></script>
+  <script src="track-train.js"></script>
+</body>
+</html>

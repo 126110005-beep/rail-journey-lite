@@ -1,0 +1,130 @@
+/* Saved PNR chips, shared by both pages (they sit on the dark page background) */
+.history { margin: 0 0 20px; }
+.hist-head {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b9c3d8;
+}
+.hist-empty { margin: 0; color: #b9c3d8; font-size: 13px; }
+.hist-clear:disabled { color: #9aa6bc; background: rgba(255, 255, 255, 0.035); border-color: rgba(255, 255, 255, 0.12); opacity: 0.75; cursor: default; }
+.hist-clear { min-height: 44px; }
+.hist-clear .ui-icon { width: 1em; height: 1em; }
+.privacy-hint { margin: -12px 2px 18px; color: #98a5bf; font-size: 12px; }
+.hist-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #e0e7f2;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+@media (hover: hover) { .hist-clear:hover:not(:disabled) { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(224, 189, 121, 0.65); } }
+.hist-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.hist-item {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  transition: border-color 0.18s, background 0.18s;
+}
+@media (hover: hover) { .hist-item:hover { border-color: #d0aa62; background: rgba(255, 255, 255, 0.12); } }
+.hist-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 12px;
+  min-height: 44px;
+  font: inherit;
+  text-align: left;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hist-pnr { font-weight: 700; font-size: 15px; letter-spacing: 0.06em; }
+.hist-sub { font-size: 12px; color: #b9c3d8; }
+.hist-del {
+  width: 44px;
+  min-height: 44px;
+  font-size: 18px;
+  color: #b9c3d8;
+  background: none;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+.hist-del .ui-icon { width: 18px; height: 18px; margin: auto; }
+@media (hover: hover) { .hist-del:hover { color: #ffb4ab; background: rgba(255, 255, 255, 0.06); } }
+.hist-pick:focus-visible, .hist-del:focus-visible, .hist-clear:focus-visible { outline: 3px solid #e8c878; outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) { .hist-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); } }
+  .hist-pick, .hist-del { transition: color 160ms ease, background-color 160ms ease, transform 160ms ease; }
+  @media (hover: hover) { .hist-clear:hover:not(:disabled) { transform: translateY(-1px); } }
+}
+@media (max-width: 560px) {
+  .hist-head { flex-wrap: wrap; gap: 8px; }
+  .hist-head > span { flex-basis: 100%; }
+}
+@media print { .history { display: none !important; } }
+
+/* Saved PNR cards and options menu */
+.hist-head { justify-content: space-between; }
+.hist-menu { position: relative; margin-left: auto; }
+.hist-menu > summary {
+  display: grid; place-items: center; width: 44px; height: 44px; font-size: 22px; line-height: 1; letter-spacing: 0;
+  color: #e0e7f2; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 10px; cursor: pointer; list-style: none;
+}
+.hist-menu > summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .hist-menu > summary:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(224, 189, 121, 0.65); } }
+.hist-menu[open] > summary { background: rgba(255, 255, 255, 0.14); border-color: rgba(224, 189, 121, 0.65); }
+.hist-menu > summary:focus-visible { outline: 3px solid #e8c878; outline-offset: 2px; }
+.hist-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; display: grid; gap: 6px; min-width: 170px; padding: 8px;
+  background: #101f3a; border: 1px solid rgba(224, 189, 121, 0.4); border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.hist-menu-panel .hist-clear { justify-content: flex-start; width: 100%; }
+.hist-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.hist-item { border-radius: 14px; }
+.hist-pick { flex: 1; gap: 2px; padding: 11px 13px; min-width: 0; }
+.hist-train { max-width: 100%; overflow: hidden; color: #e6ecf8; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.hist-pick .status-pill { margin-top: 6px; padding: 1px 9px; font-size: 12px; }
+.hist-head > span { flex: 1 1 auto; }
+@media (max-width: 560px) {
+  .hist-head { flex-wrap: nowrap; }
+  .hist-head > span { flex-basis: auto; }
+  .hist-list {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
+    overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .hist-item { scroll-snap-align: start; }
+}
+
+/* Journey date, HO quota and past journeys */
+.hist-date { color: #e8c878; font-size: 13px; font-weight: 800; }
+.hist-ho, .hist-form, .hist-changed { margin-top: 4px; font-size: 12px; font-weight: 700; }
+.hist-ho { color: #9fe3bf; }
+.hist-form { color: #d5deee; }
+.hist-changed { color: #ffd27a; }
+.hist-check { white-space: nowrap; }
+.hist-past { margin-top: 10px; }
+.hist-past > summary { width: fit-content; padding: 12px 0; color: #e0e7f2; font-size: 13px; font-weight: 700; cursor: pointer; }
+.hist-past > summary:focus-visible { outline: 3px solid #e8c878; outline-offset: 2px; }
