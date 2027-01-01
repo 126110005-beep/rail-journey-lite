@@ -1,7 +1,12 @@
-# Rail Journey
+# Rail Journey Lite
 
-Rail Journey is an open-source railway enquiry utility, live at
-[rail-journey-lite.vercel.app](https://rail-journey-lite.vercel.app). It works in English and Hindi.
+**PNR status and live train tracking, in English and Hindi.** Live at
+[rail-journey-lite.vercel.app](https://rail-journey-lite.vercel.app).
+
+This is the smaller edition of [Rail Journey](https://github.com/126110005-beep/pnr12345), without the emergency
+quota form. It is an independent app, not an official Indian Railways or IRCTC one.
+
+**Built with** Node.js, Express, Python (Flask), Turso (SQLite), Tesseract, pdf.js and Web Push, hosted on Vercel.
 
 ## What it does
 
